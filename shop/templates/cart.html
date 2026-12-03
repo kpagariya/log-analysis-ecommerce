@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import money, csrf with context %}
+{% block title %}Cart | Lab Shop{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if cart['items'] %}
+<div class="split">
+  <div class="card table-wrap">
+    <table>
+      <tr><th>Product</th><th class="num">Price</th><th class="num">Qty</th><th class="num">Subtotal</th><th></th></tr>
+      {% for i in cart['items'] %}
+      <tr>
+        <td><a href="{{ url_for('web.product', product_id=i.product_id) }}">{{ i.name }}</a></td>
+        <td class="num">{{ money(i.price) }}</td>
+        <td class="num">{{ i.quantity }}</td>
+        <td class="num">{{ money(i.price * i.quantity) }}</td>
+        <td class="num">
+          <form method="post" action="{{ url_for('web.cart_remove', product_id=i.product_id) }}" data-confirm="Remove this item from your cart?">
+            {{ csrf() }}
+            <button type="submit" class="btn-link">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <aside class="card panel">
+    <form class="summary" method="post" action="{{ url_for('web.checkout') }}">
+      {{ csrf() }}
+      <h2>Order summary</h2>
+      <div class="total-row"><span>Total</span><span id="cart-total">{{ money(cart.total) }}</span></div>
+      <label class="field">Delivery address (use a fake one)
+        <input name="address" required minlength="5" maxlength="200" placeholder="1 Test Road">
+      </label>
+      <button type="submit" class="btn btn-block">Place order</button>
+      <span class="hint">No payment is taken.</span>
+    </form>
+  </aside>
+</div>
+{% else %}
+<div class="card empty">
+  <h2>Your cart is empty</h2>
+  <p class="muted">Add something you like and it will show up here.</p>
+  <a class="btn" href="{{ url_for('web.index') }}">Browse products</a>
+</div>
+{% endif %}
+{% endblock %}

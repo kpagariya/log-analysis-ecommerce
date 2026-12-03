@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import money, csrf, art with context %}
+{% block title %}{{ p.name }} | Lab Shop{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('web.index') }}">Products</a> / {{ p.name }}</p>
+<article class="card detail">
+  <div class="art">{{ art(p.name) }}</div>
+  <div class="detail-body">
+    <h1>{{ p.name }}</h1>
+    <p class="muted">{{ p.description }}</p>
+    <div class="price-row">
+      <span class="price">{{ money(p.price) }}</span>
+      <span class="badge {{ 'low' if p.stock < 20 }}">{{ p.stock }} in stock</span>
+    </div>
+    <form class="buy-row" method="post" action="{{ url_for('web.cart_add') }}">
+      {{ csrf() }}
+      <input type="hidden" name="product_id" value="{{ p.id }}">
+      <div class="stepper">
+        <button type="button" data-step="-1" data-js hidden aria-label="Decrease quantity">&minus;</button>
+        <input type="number" name="quantity" value="1" min="1" max="10" aria-label="Quantity">
+        <button type="button" data-step="1" data-js hidden aria-label="Increase quantity">+</button>
+      </div>
+      <button type="submit" class="btn">Add to cart</button>
+    </form>
+  </div>
+</article>
+{% endblock %}

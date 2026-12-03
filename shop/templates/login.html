@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf with context %}
+{% block title %}Log in | Lab Shop{% endblock %}
+{% block content %}
+<section class="card auth">
+  <h1>Welcome back</h1>
+  <span class="muted">Log in to use your cart and orders.</span>
+  <form method="post">
+    {{ csrf() }}
+    <label class="field">Username <input name="username" required autocomplete="username" autofocus></label>
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="password">
+        <input id="password" type="password" name="password" required autocomplete="current-password">
+        <button type="button" class="btn btn-ghost" data-toggle-password data-js hidden>Show</button>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-block">Log in</button>
+  </form>
+  <p class="auth-alt">New here? <a href="{{ url_for('web.register') }}">Create an account</a></p>
+</section>
+{% endblock %}

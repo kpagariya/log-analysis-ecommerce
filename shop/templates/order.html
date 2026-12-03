@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import money %}
+{% block title %}Order #{{ o.id }} | Lab Shop{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('web.orders') }}">My orders</a> / #{{ o.id }}</p>
+<div class="page-head">
+  <h1>Order #{{ o.id }}</h1>
+  <span class="muted">Placed {{ o.created_at }} UTC</span>
+</div>
+<div class="split">
+  <div class="card table-wrap">
+    <table>
+      <tr><th>Product</th><th class="num">Qty</th><th class="num">Unit price</th></tr>
+      {% for i in o['items'] %}
+      <tr><td>{{ i.name }}</td><td class="num">{{ i.quantity }}</td><td class="num">{{ money(i.price) }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <aside class="card panel summary">
+    <h2>Delivery</h2>
+    <span>{{ o.address }}</span>
+    <div class="total-row"><span>Total</span><span>{{ money(o.total) }}</span></div>
+  </aside>
+</div>
+{% endblock %}

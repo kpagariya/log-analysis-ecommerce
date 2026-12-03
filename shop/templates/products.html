@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_macros.html" import money, csrf, art with context %}
+{% block content %}
+<section class="hero">
+  <h1>Tech for your workspace</h1>
+  <p>Browse the range, add to your cart and place an order. No payment needed.</p>
+  <form class="search" method="get" action="{{ url_for('web.index') }}">
+    <input name="q" value="{{ q }}" placeholder="Search products" aria-label="Search products">
+    <button type="submit" class="btn">Search</button>
+  </form>
+</section>
+
+<div class="toolbar">
+  <div class="muted">
+    {{ products|length }} product{{ "" if products|length == 1 else "s" }}
+    {% if q %}for &ldquo;{{ q }}&rdquo; &middot; <a href="{{ url_for('web.index') }}">Clear search</a>{% endif %}
+  </div>
+  <label data-js hidden>Sort by
+    <select id="sort">
+      <option value="">Featured</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="name">Name</option>
+    </select>
+  </label>
+</div>
+
+<div class="grid" id="product-grid">
+  {% for p in products %}
+  {% set link = url_for('web.product', product_id=p.id) if p.id is number else '#' %}
+  <article class="card product-card" data-price="{{ p.price }}" data-name="{{ p.name }}">
+    <a class="art" href="{{ link }}" tabindex="-1" aria-hidden="true">{{ art(p.name) }}</a>
+    <div class="product-body">
+      <h2><a href="{{ link }}">{{ p.name }}</a></h2>
+      <p class="muted">{{ p.description }}</p>
+      <div class="price-row">
+        <span class="price">{{ money(p.price) }}</span>
+        {% if p.stock is number %}
+          <span class="badge {{ 'low' if p.stock < 20 }}">{{ "In stock" if p.stock >= 20 else ("Only %d left"|format(p.stock) if p.stock > 0 else "Out of stock") }}</span>
+        {% endif %}
+      </div>
+      <form method="post" action="{{ url_for('web.cart_add') }}">
+        {{ csrf() }}
+        <input type="hidden" name="product_id" value="{{ p.id }}">
+        <button type="submit" class="btn btn-block">Add to cart</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% if not products %}
+<div class="card empty">
+  <h2>No products found</h2>
+  <p class="muted">Try a different search term.</p>
+  <a class="btn" href="{{ url_for('web.index') }}">Show all products</a>
+</div>
+{% endif %}
+{% endblock %}

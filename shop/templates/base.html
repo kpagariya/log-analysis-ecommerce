@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Lab Shop{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="banner">Security training lab ({{ config.MODE }} mode). Use fake data only.</div>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="{{ url_for('web.index') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0"/></svg>
+        Lab Shop
+      </a>
+      <button type="button" class="btn btn-ghost menu-toggle" aria-expanded="false">Menu</button>
+      <nav class="site-nav" aria-label="Main">
+        {% set here = request.endpoint %}
+        <a class="nav-link {{ 'active' if here in ('web.index', 'web.product') }}" href="{{ url_for('web.index') }}">Products</a>
+        {% if current_user %}
+          <a class="nav-link {{ 'active' if here == 'web.cart' }}" href="{{ url_for('web.cart') }}">Cart{% if cart_count %}<span class="count">{{ cart_count }}</span>{% endif %}</a>
+          <a class="nav-link {{ 'active' if here in ('web.orders', 'web.order') }}" href="{{ url_for('web.orders') }}">My orders</a>
+          <span class="user-chip">{{ current_user.username }}</span>
+          <form method="post" action="{{ url_for('web.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-ghost">Log out</button>
+          </form>
+        {% else %}
+          <a class="nav-link {{ 'active' if here == 'web.login' }}" href="{{ url_for('web.login') }}">Log in</a>
+          <a class="btn" href="{{ url_for('web.register') }}">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="toasts" role="status">
+    {% for message in get_flashed_messages() %}
+      <div class="toast"><span>{{ message }}</span><button type="button" aria-label="Dismiss">&times;</button></div>
+    {% endfor %}
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">Lab Shop &middot; Built for log analysis and API security practice &middot; No payments are taken.</div>
+  </footer>
+</body>
+</html>

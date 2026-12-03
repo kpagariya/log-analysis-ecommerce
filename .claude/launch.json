@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lab-shop-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-B", "-c", "import os,runpy; os.environ.update(SHOP_MODE='secure', SHOP_PORT='5080', SHOP_DATA_DIR='C:/Users/Shilpa/AppData/Local/Temp/claude/b410ff070c6faf91/4f09d1b8-dc87-4491-9a5c-ecc858813e6f/scratchpad/preview/data', SHOP_LOG_DIR='C:/Users/Shilpa/AppData/Local/Temp/claude/b410ff070c6faf91/4f09d1b8-dc87-4491-9a5c-ecc858813e6f/scratchpad/preview/logs'); runpy.run_path('run.py', run_name='__main__')"],
+      "port": 5080
+    }
+  ]
+}

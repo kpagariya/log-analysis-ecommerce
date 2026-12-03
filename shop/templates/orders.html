@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import money %}
+{% block title %}My orders | Lab Shop{% endblock %}
+{% block content %}
+<div class="page-head"><h1>My orders</h1></div>
+{% if orders %}
+<div class="card table-wrap">
+  <table>
+    <tr><th>Order</th><th>Placed (UTC)</th><th class="num">Total</th></tr>
+    {% for o in orders %}
+    <tr>
+      <td><a href="{{ url_for('web.order', order_id=o.id) }}">#{{ o.id }}</a></td>
+      <td>{{ o.created_at }}</td>
+      <td class="num">{{ money(o.total) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% else %}
+<div class="card empty">
+  <h2>No orders yet</h2>
+  <p class="muted">Your placed orders will be listed here.</p>
+  <a class="btn" href="{{ url_for('web.index') }}">Browse products</a>
+</div>
+{% endif %}
+{% endblock %}
